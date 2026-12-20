@@ -1,84 +1,131 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Esfalcine Planejados — Kit de Identidade</title>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Esfalcine Planejados — Manual de Identidade Visual</title>
 <style>
-:root{--grafite:#2B2A28;--carvalho:#A67B5B;--areia:#EFE9E1;--off:#FAF8F5;--cinza:#8A847C}
+:root{--g:#2B2A28;--c:#A67B5B;--a:#EFE9E1;--o:#FAF8F5;--m:#8A847C}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--off);color:var(--grafite);padding:48px;max-width:1100px;margin:auto}
-h1{font-weight:400;letter-spacing:.3em;font-size:28px}
-h2{font-weight:400;letter-spacing:.15em;font-size:18px;margin:56px 0 18px;border-bottom:1px solid var(--carvalho);padding-bottom:8px;text-transform:uppercase}
-p,li{font-family:Helvetica,Arial,sans-serif;font-size:14px;line-height:1.6}
-.sub{color:var(--cinza);font-family:Helvetica,Arial,sans-serif;font-size:13px;margin-top:6px}
-.row{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-start}
-.sw{width:150px}.sw div{height:80px;border-radius:4px;border:1px solid #ddd}.sw p{font-size:12px;margin-top:6px}
-.card{width:90mm;height:50mm;box-shadow:0 6px 20px rgba(0,0,0,.15);position:relative;overflow:hidden}
-.front{background:var(--grafite);color:var(--areia);display:flex;flex-direction:column;align-items:center;justify-content:center}
-.front .mk{font-size:26px;letter-spacing:.42em;padding-left:.42em}
-.front .ln{width:40px;height:1px;background:var(--carvalho);margin:10px 0}
-.front .tg{font-family:Helvetica,Arial,sans-serif;font-size:8px;letter-spacing:.4em;color:var(--carvalho)}
-.back{background:var(--areia);padding:7mm 8mm;display:flex;flex-direction:column;justify-content:space-between}
-.back .nm{font-size:15px}.back .cg{font-family:Helvetica,Arial,sans-serif;font-size:7.5px;letter-spacing:.25em;color:var(--carvalho);margin-top:2px}
-.back .ct{font-family:Helvetica,Arial,sans-serif;font-size:8px;line-height:1.7}
-.back .bar{position:absolute;left:0;top:0;bottom:0;width:3mm;background:var(--carvalho)}
+body{font-family:Georgia,serif;background:var(--o);color:var(--g);padding:44px;max-width:1100px;margin:auto}
+h2{font-weight:400;letter-spacing:.15em;font-size:18px;margin:52px 0 18px;border-bottom:1px solid var(--c);padding-bottom:8px;text-transform:uppercase}
+p,li,td{font-family:Helvetica,Arial,sans-serif;font-size:13.5px;line-height:1.6}
+.sub{color:var(--m);font-family:Helvetica,Arial,sans-serif;font-size:12.5px;margin-top:8px}
+.row{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
 .box{background:#fff;border:1px solid #e6e0d8;padding:20px;border-radius:6px;flex:1;min-width:300px}
-.hl{display:flex;gap:14px;flex-wrap:wrap}
-.hl div{width:72px;height:72px;border-radius:50%;background:var(--areia);border:2px solid var(--carvalho);display:flex;align-items:center;justify-content:center;font-family:Helvetica,Arial,sans-serif;font-size:8px;letter-spacing:.04em;text-transform:uppercase;text-align:center}
-.sig{font-family:Helvetica,Arial,sans-serif;font-size:13px;border-left:3px solid var(--carvalho);padding-left:14px;line-height:1.5}
-table{border-collapse:collapse;width:100%}td{font-family:Helvetica,Arial,sans-serif;font-size:13px;padding:8px;border-bottom:1px solid #eee;vertical-align:top}td:first-child{font-weight:bold;width:110px;color:var(--carvalho)}
+/* logo */
+.logo{display:flex;flex-direction:column;align-items:center}
+.mono{width:62px;height:62px;border:1.5px solid currentColor;display:flex;align-items:center;justify-content:center;font-size:34px;transform:rotate(45deg)}
+.mono span{transform:rotate(-45deg)}
+.wm{font-size:24px;letter-spacing:.42em;padding-left:.42em;margin-top:22px}
+.tg{font-family:Helvetica,Arial,sans-serif;font-size:8.5px;letter-spacing:.45em;padding-left:.45em;color:var(--c);margin-top:8px}
+.lb{flex:1;min-width:300px;height:230px;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.sw{width:150px}.sw div{height:76px;border-radius:4px;border:1px solid #ddd}.sw p{font-size:12px;margin-top:6px}
+/* cartão */
+.card{width:90mm;height:50mm;box-shadow:0 6px 20px rgba(0,0,0,.15);position:relative;overflow:hidden}
+.front{background:var(--g);color:var(--a);display:flex;align-items:center;justify-content:center}
+.front .mono{width:34px;height:34px;font-size:18px}.front .wm{font-size:17px;margin-top:14px}.front .tg{font-size:6px}
+.back{background:var(--a);padding:7mm 8mm 7mm 11mm;display:flex;flex-direction:column;justify-content:space-between}
+.back .bar{position:absolute;left:0;top:0;bottom:0;width:3mm;background:var(--c)}
+.nm{font-size:15px}.cg{font-family:Helvetica,Arial,sans-serif;font-size:7px;letter-spacing:.25em;color:var(--c);margin-top:3px}
+.ct{font-family:Helvetica,Arial,sans-serif;font-size:7.8px;line-height:1.75}
+/* panfleto A5 */
+.fly{width:148mm;height:210mm;background:var(--o);box-shadow:0 6px 20px rgba(0,0,0,.15);display:flex;flex-direction:column;overflow:hidden}
+.fly .top{background:var(--g);color:var(--a);height:96mm;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.fly .top .ph{position:absolute;inset:0;background:repeating-linear-gradient(90deg,#3a3835 0 22px,#34322f 22px 44px);opacity:.55}
+.fly .top>*{position:relative}
+.fly .top .mono{width:40px;height:40px;font-size:22px}.fly .top .wm{font-size:20px;margin-top:16px}
+.fly .bd{padding:9mm 11mm;flex:1;display:flex;flex-direction:column}
+.fly h3{font-weight:400;font-size:21px;line-height:1.25}
+.fly .cols{display:flex;gap:7mm;margin:6mm 0}.fly .cols div{flex:1;border-top:1px solid var(--c);padding-top:3mm}
+.fly .cols b{font-family:Georgia,serif;font-weight:400;font-size:13px;display:block;margin-bottom:2mm}
+.fly .cols p{font-size:9.5px;line-height:1.5}
+.fly ul{list-style:none;font-size:10px}.fly li{font-size:10px;padding:1.2mm 0;border-bottom:1px solid #e6e0d8}
+.fly .ft{margin-top:auto;background:var(--a);margin:auto -11mm -9mm;padding:5mm 11mm;display:flex;justify-content:space-between;font-family:Helvetica,Arial,sans-serif;font-size:9.5px}
+/* posts */
+.post{width:250px;height:250px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.post .k{font-family:Helvetica,Arial,sans-serif;font-size:8px;letter-spacing:.35em;color:var(--c)}
+.post .t{font-size:19px;line-height:1.2;margin-top:6px}
+.post .s{position:absolute;top:16px;right:16px;font-size:9px;letter-spacing:.3em;font-family:Helvetica,Arial,sans-serif}
+.hl{display:flex;gap:12px;flex-wrap:wrap}
+.hl div{width:70px;height:70px;border-radius:50%;background:var(--a);border:2px solid var(--c);display:flex;align-items:center;justify-content:center;font-family:Helvetica,Arial,sans-serif;font-size:7.5px;letter-spacing:.04em;text-transform:uppercase}
+table{border-collapse:collapse;width:100%}td{padding:7px 8px;border-bottom:1px solid #eee;vertical-align:top}td:first-child{font-weight:bold;color:var(--c);width:120px}
+.cal td:first-child{width:70px}
+@media print{h2{break-after:avoid}.fly,.card,.post,.box{break-inside:avoid}}
 </style></head><body>
-<h1>ESFALCINE</h1><p class="sub">Kit de identidade profissional · Planejados de alto padrão</p>
 
-<h2>1 · Paleta e tipografia</h2>
+<div class="logo" style="padding:30px 0 10px"><div class="mono"><span>E</span></div><div class="wm">ESFALCINE</div><div class="tg">MÓVEIS PLANEJADOS DE ALTO PADRÃO</div>
+<p class="sub">Manual de identidade visual · Residencial e Comercial</p></div>
+
+<h2>1 · Posicionamento</h2>
+<div class="row"><div class="box"><p><b>Quem somos (frase oficial):</b><br><i style="font-family:Georgia">“Móveis planejados de alto padrão para projetos residenciais e comerciais, feitos sob medida com precisão de fábrica e acabamento artesanal.”</i></p><br>
+<p><b>Assinatura curta:</b> Móveis planejados de alto padrão · Residencial e Comercial</p>
+<p><b>Slogan sugerido:</b> “Sob medida para o seu projeto.”</p></div>
+<div class="box"><p><b>Linhas de atuação</b></p><table>
+<tr><td>Residencial</td><td>Cozinhas, closets, dormitórios, home theater, banheiros, áreas gourmet, painéis.</td></tr>
+<tr><td>Comercial</td><td>Escritórios, consultórios, clínicas, lojas, recepções, hotéis e restaurantes.</td></tr>
+<tr><td>Arquitetos</td><td>Execução fiel ao projeto, detalhamento técnico, prazo e reserva técnica.</td></tr></table></div></div>
+
+<h2>2 · Logo</h2>
 <div class="row">
-<div class="sw"><div style="background:#2B2A28"></div><p><b>Grafite</b> #2B2A28</p></div>
-<div class="sw"><div style="background:#A67B5B"></div><p><b>Carvalho</b> #A67B5B</p></div>
-<div class="sw"><div style="background:#EFE9E1"></div><p><b>Areia</b> #EFE9E1</p></div>
-<div class="sw"><div style="background:#FAF8F5"></div><p><b>Off-white</b> #FAF8F5</p></div>
-<div class="box"><p><b>Títulos:</b> serifada elegante (Playfair Display ou Cormorant, grátis no Canva), em maiúsculas espaçadas.<br><b>Textos:</b> sem serifa limpa (Montserrat ou Inter).<br><b>Regra:</b> muito espaço vazio, poucas cores, fotos claras. Luxo é calma, não excesso.</p></div>
+<div class="lb" style="background:var(--o);border:1px solid #e6e0d8;color:var(--g)"><div class="logo"><div class="mono"><span>E</span></div><div class="wm">ESFALCINE</div><div class="tg">MÓVEIS PLANEJADOS</div></div></div>
+<div class="lb" style="background:var(--g);color:var(--a)"><div class="logo"><div class="mono"><span>E</span></div><div class="wm">ESFALCINE</div><div class="tg">MÓVEIS PLANEJADOS</div></div></div>
+<div class="lb" style="background:var(--c);color:#fff;flex:.5;min-width:200px"><div class="mono" style="width:70px;height:70px"><span>E</span></div></div>
 </div>
+<p class="sub">Versão provisória criada a partir do nome. Quando tu enviares a tua logo, ela substitui o símbolo e o nome mantendo as cores, fontes e regras deste manual. Usos: clara sobre fundo escuro, escura sobre fundo claro, e só o símbolo (losango com “E”) para foto de perfil, carimbo, placa gravada e marca d’água. Deixe sempre um espaço livre em volta da logo; não distorça, não aplique sombra nem troque as cores.</p>
 
-<h2>2 · Cartão de visita (90 × 50 mm)</h2>
+<h2>3 · Cores e fontes</h2>
 <div class="row">
-<div class="card front"><div class="mk">ESFALCINE</div><div class="ln"></div><div class="tg">MÓVEIS PLANEJADOS</div></div>
+<div class="sw"><div style="background:#2B2A28"></div><p><b>Grafite</b> #2B2A28<br>fundos, textos</p></div>
+<div class="sw"><div style="background:#A67B5B"></div><p><b>Carvalho</b> #A67B5B<br>detalhes, destaques</p></div>
+<div class="sw"><div style="background:#EFE9E1"></div><p><b>Areia</b> #EFE9E1<br>fundos claros</p></div>
+<div class="sw"><div style="background:#FAF8F5"></div><p><b>Off-white</b> #FAF8F5<br>respiro</p></div>
+<div class="box"><p><b>Títulos:</b> Playfair Display ou Cormorant Garamond (serifadas).<br><b>Textos:</b> Montserrat ou Inter.<br><b>Proporção:</b> 60% claro, 30% grafite, 10% carvalho.<br>Todas grátis no Canva: crie um “Kit de Marca” lá com estas cores e fontes e tudo sai padronizado.</p></div></div>
+
+<h2>4 · Cartão de visita (90 × 50 mm)</h2>
+<div class="row">
+<div class="card front"><div class="logo"><div class="mono"><span>E</span></div><div class="wm">ESFALCINE</div><div class="tg">MÓVEIS PLANEJADOS</div></div></div>
 <div class="card back"><div class="bar"></div><div><div class="nm">Seu Nome</div><div class="cg">FUNDADOR · PROJETOS</div></div>
-<div class="ct">(00) 00000-0000<br>contato@esfalcineplanejados.com.br<br>esfalcineplanejados.com.br<br>@esfalcineplanejados</div></div>
-</div>
-<p class="sub" style="margin-top:14px">Troque “ESFALCINE” da frente pela tua logo. Impressão: papel couché 300 g ou Color Plus, laminação fosca + verniz localizado na logo (Printi, Zap Gráfica ou gráfica local). Peça 500 unidades.</p>
+<div class="ct">Residencial · Comercial · Alto padrão<br>(00) 00000-0000<br>contato@esfalcineplanejados.com<br>esfalcineplanejados.com · @esfalcineplanejados</div></div></div>
+<p class="sub" style="margin-top:12px">Couché 300 g ou Color Plus, laminação fosca + verniz localizado na logo. 500 unidades.</p>
 
-<h2>3 · Instagram @esfalcineplanejados</h2>
+<h2>5 · Panfleto / folder A5 (148 × 210 mm)</h2>
+<div class="row"><div class="fly">
+<div class="top"><div class="ph"></div><div class="logo"><div class="mono"><span>E</span></div><div class="wm">ESFALCINE</div><div class="tg">MÓVEIS PLANEJADOS DE ALTO PADRÃO</div></div>
+<p style="position:absolute;bottom:4mm;font-size:8px;color:#bbb">[ foto profissional de um projeto ]</p></div>
+<div class="bd"><h3>Sob medida para o seu projeto.</h3>
+<div class="cols"><div><b>Residencial</b><p>Cozinhas, closets, dormitórios, home theater, banheiros e áreas gourmet.</p></div>
+<div><b>Comercial</b><p>Escritórios, clínicas, consultórios, lojas, recepções e restaurantes.</p></div></div>
+<ul><li>Projeto 3D realista antes da produção</li><li>Materiais e ferragens de primeira linha</li><li>Fábrica própria e prazo cumprido</li><li>Parceria com arquitetos e designers</li></ul>
+<div class="ft"><span>(00) 00000-0000</span><span>esfalcineplanejados.com</span><span>@esfalcineplanejados</span></div></div></div>
+<div class="box"><p><b>Como usar:</b> entregue em lojas de revestimento, iluminação e decoração; deixe nas recepções de condomínios de alto padrão e escritórios de arquitetura; leve nas visitas. Impressão em couché fosco 250 g com laminação fosca. Evite distribuição em massa na rua, que não combina com o público A/B.</p><br>
+<p><b>Mesma estrutura serve para:</b> folder para arquitetos (frente igual; no verso: processo, reserva técnica e contato), banner de feira, placa de obra (“Aqui tem Esfalcine”), adesivo de carro e capa do orçamento.</p></div></div>
+
+<h2>6 · Modelos de post para o Instagram</h2>
 <div class="row">
-<div class="box"><p><b>Nome no perfil</b> (aparece na busca):<br>Esfalcine | Móveis Planejados de Alto Padrão</p><br>
-<p><b>Bio:</b><br>Marcenaria sob medida para projetos de arquitetura<br>Acabamento premium · Prazo cumprido<br>📍 [Tua cidade] · Atendemos arquitetos e clientes finais<br>👇 Agende uma visita à nossa fábrica</p><br>
-<p><b>Link:</b> esfalcineplanejados.com.br (ou um link do WhatsApp com mensagem pronta)</p></div>
-<div class="box"><p><b>Destaques</b> (capas em areia com borda carvalho, sem emojis):</p><br>
-<div class="hl"><div>Projetos</div><div>Cozinhas</div><div>Dormitórios</div><div>Fábrica</div><div>Arquitetos</div><div>Processo</div><div>Clientes</div></div></div>
+<div class="post" style="background:linear-gradient(transparent 40%,rgba(0,0,0,.75)),repeating-linear-gradient(90deg,#b89a7e 0 26px,#ad8e72 26px 52px);color:#fff"><span class="s">◇ ESFALCINE</span><div class="k">PROJETO · RESIDENCIAL</div><div class="t">Cozinha em freijó e laca fosca</div></div>
+<div class="post" style="background:var(--g);color:var(--a);justify-content:center;text-align:center"><span class="s">◇ ESFALCINE</span><div class="k">DETALHE</div><div class="t">O puxador que desaparece: perfil cava em alumínio</div></div>
+<div class="post" style="background:var(--a);color:var(--g)"><span class="s" style="color:var(--c)">◇ ESFALCINE</span><div class="k">COMERCIAL</div><div class="t">Recepção de clínica: sob medida para receber bem</div></div>
+<div class="post" style="background:var(--c);color:#fff;justify-content:center;text-align:center"><span class="s">◇ ESFALCINE</span><div class="t" style="font-size:17px">“Execução impecável e prazo cumprido.”</div><div class="k" style="color:#fff;margin-top:10px">ARQ. NOME · ESCRITÓRIO</div></div>
 </div>
-<div class="box" style="margin-top:20px"><p><b>Plano de conteúdo — 3 posts por semana + stories diários</b></p><br>
-<table>
-<tr><td>Segunda</td><td>Projeto finalizado: carrossel com 6 a 10 fotos profissionais, marcando o arquiteto do projeto.</td></tr>
-<tr><td>Quarta</td><td>Bastidores em Reels: corte, montagem, acabamento, detalhe de ferragem (15 a 30 s, música calma).</td></tr>
-<tr><td>Sexta</td><td>Detalhe ou dica: um acabamento, um puxador cava, uma iluminação embutida, “o que faz um móvel durar 20 anos”.</td></tr>
-<tr><td>Stories</td><td>Rotina da fábrica, instalação em andamento, enquetes, depoimentos.</td></tr>
-<tr><td>Evitar</td><td>Fotos escuras ou com obra bagunçada, promoções do tipo “preço baixo”, excesso de texto e de emojis.</td></tr>
-</table>
-<p style="margin-top:12px"><b>Visual do feed:</b> fotos claras com luz natural, mesma edição em todas (preset leve e quente) e capa dos Reels na paleta acima. Arquive os posts antigos que não seguem esse padrão.</p></div>
+<p class="sub" style="margin-top:12px">1. Foto do projeto  2. Detalhe técnico  3. Projeto comercial  4. Depoimento. Formato 1080 × 1350 (retrato), sempre com o símbolo no canto e o selo da categoria.</p>
 
-<h2>4 · E-mail com domínio próprio</h2>
+<h2>7 · Perfil @esfalcineplanejados</h2>
 <div class="row">
-<div class="box"><p><b>Como fazer:</b></p><ol style="padding-left:18px">
-<li>Contrate o <b>Google Workspace Business Starter</b> (cerca de R$ 30 a 40 por usuário/mês) ou o <b>Zoho Mail</b> (tem plano grátis).</li>
-<li>Durante o cadastro, informe o domínio <b>esfalcineplanejados.com.br</b>.</li>
-<li>No painel onde o domínio foi registrado (Registro.br, GoDaddy, Hostinger…), adicione os registros MX e TXT que o Google ou o Zoho mostrarem.</li>
-<li>Crie <b>contato@</b> e <b>seunome@esfalcineplanejados.com.br</b>.</li>
-<li>Configure o novo e-mail no Gmail do celular e redirecione o e-mail antigo para o novo.</li></ol></div>
-<div class="box"><p><b>Assinatura de e-mail:</b></p><br>
-<div class="sig"><b style="letter-spacing:.2em">SEU NOME</b><br><span style="color:#A67B5B;font-size:11px;letter-spacing:.15em">ESFALCINE · MÓVEIS PLANEJADOS</span><br>(00) 00000-0000 · esfalcineplanejados.com.br<br>Instagram: @esfalcineplanejados</div></div>
-</div>
+<div class="box"><p><b>Nome:</b> Esfalcine | Móveis Planejados Alto Padrão</p><br>
+<p><b>Bio:</b><br>Móveis planejados de alto padrão<br>Residencial e Comercial · Sob medida<br>Parceiros de arquitetos e designers<br>📍 [Tua cidade] · Fábrica própria<br>Solicite seu orçamento 👇</p><br>
+<p><b>Link:</b> esfalcineplanejados.com · <b>Foto de perfil:</b> só o símbolo, fundo grafite.</p></div>
+<div class="box"><p><b>Destaques:</b></p><br><div class="hl"><div>Residencial</div><div>Comercial</div><div>Cozinhas</div><div>Closets</div><div>Fábrica</div><div>Arquitetos</div><div>Processo</div><div>Depoimentos</div></div></div></div>
 
-<h2>5 · Peças extras que elevam o padrão</h2>
-<ul style="padding-left:18px">
-<li><b>Portfólio em PDF</b> (10 páginas) para enviar aos arquitetos: capa, quem somos, fábrica, 5 projetos, processo, contato.</li>
-<li><b>Modelo de orçamento</b> com a mesma identidade visual, nunca em papel timbrado genérico.</li>
-<li><b>Etiqueta ou placa gravada</b> com a logo dentro de cada móvel entregue.</li>
-<li><b>Uniforme</b> para a equipe de montagem (camiseta grafite com a logo pequena).</li>
-<li><b>Kit de boas-vindas</b> na entrega: cartão escrito à mão e manual de cuidados com os móveis.</li>
-</ul>
+<h2>8 · Plano de postagem</h2>
+<div class="box"><p><b>Rotina semanal: 4 posts no feed + stories todos os dias</b></p><table>
+<tr><td>Segunda</td><td><b>Projeto residencial</b>: carrossel com 6 a 10 fotos, marcando o arquiteto.</td></tr>
+<tr><td>Quarta</td><td><b>Reels de bastidores</b>: corte, usinagem, montagem, acabamento (15 a 30 s).</td></tr>
+<tr><td>Quinta</td><td><b>Projeto comercial</b>: escritório, clínica, loja; mostre funcionalidade e imagem da empresa.</td></tr>
+<tr><td>Sábado</td><td><b>Detalhe / educação</b>: ferragem, acabamento, iluminação, “por que planejado de alto padrão dura mais”.</td></tr>
+<tr><td>Stories</td><td>Fábrica, instalação, antes e depois, enquetes (“laca ou lâmina?”), caixa de perguntas.</td></tr>
+<tr><td>Horários</td><td>12h ou entre 19h e 21h. Responder comentários e directs em até 1 hora.</td></tr></table></div>
+
+<div class="box" style="margin-top:18px"><p><b>Primeiro mês: 16 posts prontos para seguir</b></p><table class="cal">
+<tr><td>Sem. 1</td><td>① Post de apresentação: “Esfalcine: móveis planejados de alto padrão, residencial e comercial” · ② Reels: um tour pela fábrica · ③ Melhor projeto comercial · ④ “3 sinais de um móvel de alto padrão”</td></tr>
+<tr><td>Sem. 2</td><td>⑤ Cozinha (carrossel) · ⑥ Reels: chapa virando gaveta, em timelapse · ⑦ Escritório ou consultório · ⑧ Detalhe: corrediça com amortecimento</td></tr>
+<tr><td>Sem. 3</td><td>⑨ Closet · ⑩ Reels: instalação do começo ao fim · ⑪ Loja ou recepção · ⑫ “Laca, lâmina ou MDF: qual escolher?”</td></tr>
+<tr><td>Sem. 4</td><td>⑬ Home theater ou área gourmet · ⑭ Reels: depoimento de cliente ou arquiteto · ⑮ Projeto comercial com antes e depois · ⑯ “Como funciona: da medição à entrega”</td></tr></table>
+<p style="margin-top:12px"><b>Legendas:</b> 1ª linha com gancho, 2 a 4 linhas sobre o projeto, chamada final (“Fale com a gente pelo link da bio”). Use de 5 a 8 hashtags: #moveisplanejados #marcenariadealtopadrao #moveissobmedida #arquiteturadeinteriores #interiores #[tuacidade] #moveiscorporativos #designdeinteriores.</p>
+<p><b>Antes de começar:</b> arquive os posts antigos fora do padrão, troque a foto de perfil, a bio e os destaques, e faça 3 posts no mesmo dia para o feed já abrir organizado.</p></div>
 </body></html>
