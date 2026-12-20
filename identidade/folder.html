@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+@page{size:154mm 216mm;margin:0}*{margin:0;padding:0;box-sizing:border-box}
+:root{--n:#141F2D;--g:#CEA558;--o:#F8F6F2}
+body{font-family:Jost,sans-serif;color:var(--n)}
+.pg{width:154mm;height:216mm;position:relative;overflow:hidden;page-break-after:always}
+.serif{font-family:'Cormorant Garamond',serif}
+/* frente */
+.hero{position:absolute;inset:0 0 auto 0;height:138mm;background:url(assets/cozinha-ilha.jpg) center 40%/cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,31,45,.35),rgba(20,31,45,0) 30%,rgba(20,31,45,0) 60%,#141F2D)}
+.tag{position:absolute;top:12mm;left:13mm;z-index:2;color:#fff;font-size:6.5pt;letter-spacing:.4em}
+.low{position:absolute;inset:auto 0 0 0;height:84mm;background:var(--n);color:var(--o);padding:0 13mm;display:flex;flex-direction:column;align-items:center;text-align:center}
+.sy{position:absolute;top:118mm;left:50%;transform:translateX(-50%);height:30mm;z-index:3}
+.low .nm{height:15mm;margin-top:16mm}
+.low h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:27pt;line-height:1.05;margin-top:6mm}
+.low h1 i{color:var(--g)}
+.low .sub{font-size:7pt;letter-spacing:.32em;color:var(--g);margin-top:4mm}
+.pills{display:flex;gap:3mm;margin-top:6mm}
+.pills span{border:.3mm solid rgba(206,165,88,.6);border-radius:10mm;padding:1.6mm 4mm;font-size:7pt;letter-spacing:.08em}
+/* verso */
+.v{background:var(--o);padding:12mm 13mm 0}
+.k{font-size:6.5pt;letter-spacing:.35em;color:var(--g)}
+.v h2{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:21pt;line-height:1.1;margin-top:2mm}
+.grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:40mm 40mm;gap:2.5mm;margin-top:6mm}
+.grid div{background-size:cover;background-position:center;position:relative}
+.grid div span{position:absolute;left:2.5mm;bottom:2.5mm;background:rgba(20,31,45,.85);color:#fff;font-size:6pt;letter-spacing:.2em;padding:1.2mm 2.5mm}
+.nums{display:flex;margin-top:7mm;border-top:.3mm solid var(--g);border-bottom:.3mm solid var(--g)}
+.nums div{flex:1;text-align:center;padding:3.5mm 0}
+.nums b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:19pt;color:var(--g);display:block;line-height:1}
+.nums small{font-size:6.5pt;letter-spacing:.1em}
+.steps{display:flex;gap:2mm;margin-top:6mm}
+.steps div{flex:1;font-size:7.5pt;line-height:1.35}
+.steps b{font-family:'Cormorant Garamond',serif;font-size:13pt;color:var(--g);font-weight:500;display:block}
+.ft{position:absolute;left:0;right:0;bottom:0;height:42mm;background:var(--n);color:var(--o);padding:8mm 13mm 0;display:flex;gap:7mm}
+.ft .qr{width:25mm;height:25mm;background:var(--o);padding:1mm;flex:none}
+.ft .qr img{width:100%;height:100%}
+.ft h3{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:15pt;line-height:1.1}
+.ft p{font-size:7.2pt;line-height:1.7;margin-top:2mm;font-weight:300}
+.ft p b{color:var(--g);font-weight:400}
+</style></head><body>
+<div class="pg">
+<div class="hero"></div><div class="tag">MÓVEIS PLANEJADOS DE ALTO PADRÃO</div>
+<img class="sy" src="assets/simbolo-clear.png">
+<div class="low"><img class="nm" src="assets/nome-claro.png">
+<h1>Seu sonho,<br><i>nosso projeto.</i></h1>
+<div class="sub">RESIDENCIAL · COMERCIAL · SOB MEDIDA</div>
+<div class="pills"><span>+10 anos</span><span>Projeto em 3D</span><span>5 anos de garantia</span></div></div>
+</div>
+<div class="pg v">
+<div class="k">PROJETOS REALIZADOS</div>
+<h2>Ambientes exclusivos, do projeto à instalação.</h2>
+<div class="grid">
+<div style="background-image:url(assets/cozinha-verde.jpg)"><span>COZINHAS</span></div>
+<div style="background-image:url(assets/dormitorio-closet.jpg)"><span>DORMITÓRIOS E CLOSETS</span></div>
+<div style="background-image:url(assets/adega.jpg)"><span>ÁREAS GOURMET</span></div>
+<div style="background-image:url(assets/comercial-balcao.jpg)"><span>COMERCIAL</span></div></div>
+<div class="nums"><div><b>+10</b><small>ANOS DE MERCADO</small></div><div><b>3D</b><small>PROJETO ANTES DE FABRICAR</small></div><div><b>5 anos</b><small>DE GARANTIA</small></div></div>
+<div class="steps"><div><b>01</b>Atendimento</div><div><b>02</b>Medição</div><div><b>03</b>Projeto 3D</div><div><b>04</b>Produção</div><div><b>05</b>Instalação</div></div>
+<div class="ft"><div class="qr"><img src="assets/qr-whatsapp.png"></div>
+<div><h3>Solicite seu orçamento</h3>
+<p><b>WhatsApp / Tel.</b> (41) 3382-4262<br><b>Instagram</b> @esfalcineplanejados<br><b>Site</b> esfalcineplanejados.com.br<br>R. Curiúva, 551 · Braga · São José dos Pinhais/PR</p></div></div>
+</div>
+</body></html>
