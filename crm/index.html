@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CRM de Contatos</title>
+<meta name="claude:search" content="CRM simples para controlar contatos: clientes finais, arquitetos, engenheiros e parceiros. Cadastre, filtre por tipo e status, registre histórico, agende retornos e abra conversa no WhatsApp com um clique.">
 <style>
   :root { --bg:#f5f6f8; --card:#fff; --ink:#1f2933; --muted:#6b7280; --line:#e5e7eb; --accent:#2f6f5e; --wa:#25d366; }
   * { box-sizing:border-box; }
@@ -48,7 +49,7 @@
 <header>
   <h1>CRM de Contatos</h1>
   <div class="actions">
-    <button onclick="exportar()">Exportar</button>
+    <button onclick="exportar()">Copiar backup</button>
     <button onclick="document.getElementById('imp').click()">Importar</button>
     <input type="file" id="imp" accept=".json" hidden onchange="importar(event)">
     <button class="primary" onclick="abrir()">+ Novo contato</button>
@@ -94,11 +95,12 @@
   </div>
 </form></dialog>
 
+<div id="toast" hidden style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1f2933;color:#fff;padding:10px 16px;border-radius:8px;z-index:9"></div>
 <script>
 const TIPOS = ['Cliente','Arquiteto','Engenheiro','Designer','Construtora','Fornecedor','Outro'];
 const STATUS = ['Novo','Em contato','Orçamento enviado','Negociando','Fechado','Perdido','Parceiro ativo'];
 const KEY = 'crm_contatos_v1';
-let dados = JSON.parse(localStorage.getItem(KEY) || '[]');
+let dados = []; try { dados = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
 let editId = null;
 const $ = id => document.getElementById(id);
 const dlg = $('dlg');
@@ -109,7 +111,8 @@ const fmtData = d => d ? d.split('-').reverse().join('/') : '';
 TIPOS.forEach(t => { $('fTipo').add(new Option(t,t)); $('tipo').add(new Option(t,t)); });
 STATUS.forEach(s => { $('fStatus').add(new Option(s,s)); $('status').add(new Option(s,s)); });
 
-function persist(){ localStorage.setItem(KEY, JSON.stringify(dados)); render(); }
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(dados)); } catch {} render(); }
+function avisar(m){ const t=$('toast'); t.textContent=m; t.hidden=false; clearTimeout(t._t); t._t=setTimeout(()=>t.hidden=true,3500); }
 
 function waLink(tel, nome){
   let n = (tel||'').replace(/\D/g,'');
@@ -158,7 +161,7 @@ function abrir(id){
   ['nome','tipo','status','tel','email','empresa','cidade','origem','retorno','vinculo','obs'].forEach(f => $(f).value = c[f] || '');
   $('nota').value = '';
   $('dlgTitle').textContent = id ? 'Editar contato' : 'Novo contato';
-  $('btnDel').style.display = id ? '' : 'none';
+  $('btnDel').style.display = id ? '' : 'none'; $('btnDel').dataset.ok=''; $('btnDel').textContent='Excluir';
   $('hist').innerHTML = (c.hist||[]).slice().reverse().map(x=>`<div><b>${fmtData(x.d)}</b> — ${esc(x.t)}</div>`).join('') || '<div style="color:#6b7280">Sem histórico.</div>';
   dlg.showModal();
 }
@@ -174,7 +177,7 @@ function salvar(e){
 }
 
 function excluir(){
-  if (!confirm('Excluir este contato?')) return;
+  const b=$('btnDel'); if (b.dataset.ok!=='1'){ b.dataset.ok='1'; b.textContent='Confirmar exclusão'; return; }
   dados = dados.filter(x=>x.id!==editId); dlg.close(); persist();
 }
 
@@ -186,15 +189,13 @@ function registrarWa(id){
 }
 
 function exportar(){
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}));
-  a.download = `crm-backup-${hoje()}.json`; a.click();
+  navigator.clipboard.writeText(JSON.stringify(dados)).then(()=>avisar('Backup copiado. Cole num arquivo .json ou numa nota.'),()=>avisar('Não foi possível copiar.'));
 }
 function importar(e){
   const f = e.target.files[0]; if (!f) return;
   f.text().then(t => { try { const d = JSON.parse(t); if (!Array.isArray(d)) throw 0;
-    if (confirm(`Importar ${d.length} contatos? Isso substitui os atuais.`)) { dados = d; persist(); } }
-    catch { alert('Arquivo inválido.'); } });
+    dados = d; persist(); avisar(`${d.length} contatos importados.`); }
+    catch { avisar('Arquivo inválido.'); } });
   e.target.value = '';
 }
 render();
