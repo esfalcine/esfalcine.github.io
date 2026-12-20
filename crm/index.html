@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CRM de Contatos</title>
+<style>
+  :root { --bg:#f5f6f8; --card:#fff; --ink:#1f2933; --muted:#6b7280; --line:#e5e7eb; --accent:#2f6f5e; --wa:#25d366; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--card); border-bottom:1px solid var(--line); padding:14px 20px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; position:sticky; top:0; z-index:5; }
+  h1 { font-size:20px; margin:0; }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:14px; }
+  .stat { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px; }
+  .stat b { display:block; font-size:22px; }
+  .stat span { color:var(--muted); font-size:13px; }
+  .filters { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  input, select, textarea, button { font:inherit; }
+  input, select, textarea { padding:9px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; width:100%; }
+  .filters input { flex:2 1 220px; width:auto; } .filters select { flex:1 1 150px; width:auto; }
+  button { cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:8px; padding:8px 12px; }
+  button.primary { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .wa { background:var(--wa); color:#fff; border-color:var(--wa); text-decoration:none; padding:7px 10px; border-radius:8px; font-size:14px; white-space:nowrap; }
+  .list { display:grid; gap:10px; }
+  .item { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:flex; gap:12px; align-items:center; flex-wrap:wrap; }
+  .item .info { flex:1 1 260px; min-width:0; }
+  .item .name { font-weight:600; }
+  .meta { color:var(--muted); font-size:13px; margin-top:3px; }
+  .tag { display:inline-block; font-size:12px; padding:2px 8px; border-radius:99px; background:#eef2f1; margin-right:4px; }
+  .t-Cliente { background:#e0ecff; } .t-Arquiteto { background:#fdeccf; } .t-Engenheiro { background:#e3f5e1; } .t-Designer { background:#f3e2fb; } .t-Fornecedor { background:#eee; }
+  .late { color:#b42318; font-weight:600; }
+  .actions { display:flex; gap:6px; flex-wrap:wrap; }
+  dialog { border:none; border-radius:12px; padding:0; width:min(640px,95vw); }
+  dialog::backdrop { background:rgba(0,0,0,.35); }
+  .dlg { padding:18px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .grid .full { grid-column:1/-1; }
+  label { font-size:13px; color:var(--muted); display:block; }
+  .hist { max-height:220px; overflow:auto; border-top:1px solid var(--line); margin-top:10px; padding-top:8px; }
+  .hist div { font-size:13px; padding:6px 0; border-bottom:1px dashed var(--line); }
+  .row { display:flex; gap:8px; justify-content:flex-end; margin-top:14px; flex-wrap:wrap; }
+  .empty { text-align:center; color:var(--muted); padding:40px; }
+  @media (max-width:560px){ .grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<header>
+  <h1>CRM de Contatos</h1>
+  <div class="actions">
+    <button onclick="exportar()">Exportar</button>
+    <button onclick="document.getElementById('imp').click()">Importar</button>
+    <input type="file" id="imp" accept=".json" hidden onchange="importar(event)">
+    <button class="primary" onclick="abrir()">+ Novo contato</button>
+  </div>
+</header>
+<main>
+  <div class="stats" id="stats"></div>
+  <div class="filters">
+    <input id="q" placeholder="Buscar por nome, empresa, telefone, cidade..." oninput="render()">
+    <select id="fTipo" onchange="render()"><option value="">Todos os tipos</option></select>
+    <select id="fStatus" onchange="render()"><option value="">Todos os status</option></select>
+    <select id="fOrd" onchange="render()">
+      <option value="retorno">Ordenar: próximo retorno</option>
+      <option value="nome">Ordenar: nome</option>
+      <option value="recente">Ordenar: último contato</option>
+    </select>
+  </div>
+  <div class="list" id="list"></div>
+</main>
+
+<dialog id="dlg"><form class="dlg" method="dialog" onsubmit="salvar(event)">
+  <h2 id="dlgTitle" style="margin-top:0">Contato</h2>
+  <div class="grid">
+    <div class="full"><label>Nome *</label><input id="nome" required></div>
+    <div><label>Tipo</label><select id="tipo"></select></div>
+    <div><label>Status</label><select id="status"></select></div>
+    <div><label>WhatsApp (com DDD)</label><input id="tel" placeholder="(11) 99999-9999"></div>
+    <div><label>E-mail</label><input id="email" type="email"></div>
+    <div><label>Empresa / Escritório</label><input id="empresa"></div>
+    <div><label>Cidade</label><input id="cidade"></div>
+    <div><label>Origem (indicação, Instagram...)</label><input id="origem"></div>
+    <div><label>Próximo retorno</label><input id="retorno" type="date"></div>
+    <div class="full"><label>Indicado por / vinculado a (arquiteto, engenheiro)</label><input id="vinculo" list="nomes"></div>
+    <div class="full"><label>Observações</label><textarea id="obs" rows="2"></textarea></div>
+    <div class="full"><label>Registrar interação (fica no histórico)</label><input id="nota" placeholder="Ex.: Enviei orçamento pelo WhatsApp"></div>
+  </div>
+  <datalist id="nomes"></datalist>
+  <div class="hist" id="hist"></div>
+  <div class="row">
+    <button type="button" id="btnDel" onclick="excluir()" style="margin-right:auto;color:#b42318">Excluir</button>
+    <button type="button" onclick="dlg.close()">Cancelar</button>
+    <button class="primary" type="submit">Salvar</button>
+  </div>
+</form></dialog>
+
+<script>
+const TIPOS = ['Cliente','Arquiteto','Engenheiro','Designer','Construtora','Fornecedor','Outro'];
+const STATUS = ['Novo','Em contato','Orçamento enviado','Negociando','Fechado','Perdido','Parceiro ativo'];
+const KEY = 'crm_contatos_v1';
+let dados = JSON.parse(localStorage.getItem(KEY) || '[]');
+let editId = null;
+const $ = id => document.getElementById(id);
+const dlg = $('dlg');
+const hoje = () => new Date().toISOString().slice(0,10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmtData = d => d ? d.split('-').reverse().join('/') : '';
+
+TIPOS.forEach(t => { $('fTipo').add(new Option(t,t)); $('tipo').add(new Option(t,t)); });
+STATUS.forEach(s => { $('fStatus').add(new Option(s,s)); $('status').add(new Option(s,s)); });
+
+function persist(){ localStorage.setItem(KEY, JSON.stringify(dados)); render(); }
+
+function waLink(tel, nome){
+  let n = (tel||'').replace(/\D/g,'');
+  if (!n) return '';
+  if (n.length <= 11) n = '55' + n; // assume Brasil
+  const msg = encodeURIComponent(`Olá ${nome.split(' ')[0]}, tudo bem?`);
+  return `https://wa.me/${n}?text=${msg}`;
+}
+
+function render(){
+  const q = $('q').value.toLowerCase(), ft = $('fTipo').value, fs = $('fStatus').value, ord = $('fOrd').value;
+  let l = dados.filter(c => (!ft || c.tipo===ft) && (!fs || c.status===fs) &&
+    (!q || [c.nome,c.empresa,c.tel,c.cidade,c.email,c.vinculo,c.obs].join(' ').toLowerCase().includes(q)));
+  l.sort((a,b) => ord==='nome' ? a.nome.localeCompare(b.nome)
+    : ord==='recente' ? (b.ultimo||'').localeCompare(a.ultimo||'')
+    : (a.retorno||'9999').localeCompare(b.retorno||'9999'));
+  const h = hoje();
+  $('list').innerHTML = l.length ? l.map(c => {
+    const wa = waLink(c.tel, c.nome);
+    const atrasado = c.retorno && c.retorno <= h;
+    return `<div class="item">
+      <div class="info">
+        <div class="name">${esc(c.nome)} <span class="tag t-${esc(c.tipo)}">${esc(c.tipo)}</span><span class="tag">${esc(c.status)}</span></div>
+        <div class="meta">${[c.empresa,c.cidade,c.tel].filter(Boolean).map(esc).join(' · ')}${c.vinculo?` · via ${esc(c.vinculo)}`:''}</div>
+        <div class="meta">${c.ultimo?`Último contato: ${fmtData(c.ultimo)}`:'Sem contato registrado'}
+          ${c.retorno?` · <span class="${atrasado?'late':''}">Retorno: ${fmtData(c.retorno)}${atrasado?' (pendente)':''}</span>`:''}</div>
+      </div>
+      <div class="actions">
+        ${wa?`<a class="wa" href="${wa}" target="_blank" rel="noopener" onclick="registrarWa('${c.id}')">WhatsApp</a>`:''}
+        <button onclick="abrir('${c.id}')">Abrir</button>
+      </div></div>`;
+  }).join('') : '<div class="empty">Nenhum contato. Clique em “+ Novo contato”.</div>';
+
+  const cnt = t => dados.filter(c=>c.tipo===t).length;
+  $('stats').innerHTML = [
+    ['Total', dados.length], ['Clientes', cnt('Cliente')],
+    ['Arquitetos', cnt('Arquiteto')], ['Engenheiros', cnt('Engenheiro')],
+    ['Retornos pendentes', dados.filter(c=>c.retorno && c.retorno<=h).length]
+  ].map(([k,v])=>`<div class="stat"><b>${v}</b><span>${k}</span></div>`).join('');
+  $('nomes').innerHTML = dados.filter(c=>c.tipo!=='Cliente').map(c=>`<option value="${esc(c.nome)}">`).join('');
+}
+
+function abrir(id){
+  editId = id || null;
+  const c = dados.find(x=>x.id===id) || {tipo:'Cliente', status:'Novo', hist:[]};
+  ['nome','tipo','status','tel','email','empresa','cidade','origem','retorno','vinculo','obs'].forEach(f => $(f).value = c[f] || '');
+  $('nota').value = '';
+  $('dlgTitle').textContent = id ? 'Editar contato' : 'Novo contato';
+  $('btnDel').style.display = id ? '' : 'none';
+  $('hist').innerHTML = (c.hist||[]).slice().reverse().map(x=>`<div><b>${fmtData(x.d)}</b> — ${esc(x.t)}</div>`).join('') || '<div style="color:#6b7280">Sem histórico.</div>';
+  dlg.showModal();
+}
+
+function salvar(e){
+  e.preventDefault();
+  let c = dados.find(x=>x.id===editId);
+  if (!c) { c = {id: Date.now().toString(36), hist:[], criado: hoje()}; dados.push(c); }
+  ['nome','tipo','status','tel','email','empresa','cidade','origem','retorno','vinculo','obs'].forEach(f => c[f] = $(f).value.trim());
+  const n = $('nota').value.trim();
+  if (n) { c.hist.push({d: hoje(), t: n}); c.ultimo = hoje(); }
+  dlg.close(); persist();
+}
+
+function excluir(){
+  if (!confirm('Excluir este contato?')) return;
+  dados = dados.filter(x=>x.id!==editId); dlg.close(); persist();
+}
+
+function registrarWa(id){
+  const c = dados.find(x=>x.id===id);
+  c.hist = c.hist || []; c.hist.push({d: hoje(), t: 'Conversa iniciada pelo WhatsApp'}); c.ultimo = hoje();
+  if (c.status==='Novo') c.status='Em contato';
+  persist();
+}
+
+function exportar(){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}));
+  a.download = `crm-backup-${hoje()}.json`; a.click();
+}
+function importar(e){
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { try { const d = JSON.parse(t); if (!Array.isArray(d)) throw 0;
+    if (confirm(`Importar ${d.length} contatos? Isso substitui os atuais.`)) { dados = d; persist(); } }
+    catch { alert('Arquivo inválido.'); } });
+  e.target.value = '';
+}
+render();
+</script>
+</body>
+</html>
